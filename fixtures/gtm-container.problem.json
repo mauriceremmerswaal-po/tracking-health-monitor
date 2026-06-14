@@ -1,0 +1,39 @@
+{
+  "accountId": "100000",
+  "containerId": "200000",
+  "publicId": "GTM-ABCDE1",
+  "publishedVersion": "17",
+  "workspaceHasUnpublishedChanges": true,
+  "triggers": [
+    { "id": "t1", "name": "All Pages", "type": "all_pages" },
+    { "id": "t2", "name": "Purchase event", "type": "custom_event" }
+  ],
+  "variables": [
+    { "id": "v1", "name": "Roll-up Measurement ID", "value": "G-ROLLUP999" }
+  ],
+  "tags": [
+    {
+      "id": "tag-config-main",
+      "name": "GA4 Config - Client",
+      "type": "ga4_config",
+      "measurementId": "G-EXAMPLE123",
+      "firingTriggerIds": ["t1"],
+      "consent": { "required": true, "mode": "analytics_storage" }
+    },
+    {
+      "id": "tag-config-rollup",
+      "name": "GA4 Config - Roll-up",
+      "type": "ga4_config",
+      "measurementId": "G-ROLLUP999",
+      "firingTriggerIds": ["t1"]
+    },
+    {
+      "id": "tag-event-purchase",
+      "name": "GA4 Event - purchase",
+      "type": "ga4_event",
+      "configTagId": "tag-config-rollup",
+      "eventName": "purchase",
+      "firingTriggerIds": ["t2"]
+    }
+  ]
+}

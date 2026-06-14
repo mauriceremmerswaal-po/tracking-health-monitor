@@ -1,0 +1,31 @@
+{
+  "accountId": "100000",
+  "containerId": "200000",
+  "publicId": "GTM-ABCDE1",
+  "publishedVersion": "18",
+  "workspaceHasUnpublishedChanges": false,
+  "triggers": [
+    { "id": "t1", "name": "All Pages", "type": "all_pages" },
+    { "id": "t2", "name": "Purchase event", "type": "custom_event" }
+  ],
+  "variables": [],
+  "tags": [
+    {
+      "id": "tag-config-main",
+      "name": "GA4 Config - Client",
+      "type": "ga4_config",
+      "measurementId": "G-EXAMPLE123",
+      "firingTriggerIds": ["t1"],
+      "consent": { "required": true, "mode": "analytics_storage" }
+    },
+    {
+      "id": "tag-event-purchase",
+      "name": "GA4 Event - purchase",
+      "type": "ga4_event",
+      "configTagId": "tag-config-main",
+      "eventName": "purchase",
+      "firingTriggerIds": ["t2"],
+      "consent": { "required": true, "mode": "analytics_storage" }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "propertyId": "123456789",
+  "dataStreams": [
+    {
+      "streamId": "111",
+      "displayName": "Main website",
+      "measurementId": "G-EXAMPLE123",
+      "defaultUri": "https://www.example.nl",
+      "enhancedMeasurementEnabled": true
+    }
+  ]
+}
