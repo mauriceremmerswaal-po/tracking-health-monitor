@@ -28,6 +28,18 @@ Maurice vult later in:
 
 `PATCH /api/findings/:findingId` ondersteunt `acknowledged`, `resolved` en `false_positive`. Bij `false_positive` wordt ook een detail-specifieke suppression aangemaakt op `client_id + check_key + detail_hash`.
 
+## Cron runs
+
+`GET` of `POST /api/cron` start een check-run. Standaard gebruikt de runner fixture-adapters, zodat de pipeline zonder live externe API-calls te valideren is. Met `?mode=live` gebruikt hij de live adaptergrenzen; die blijven read-only en geven nu nog expliciete `TODO(maurice)` connection findings terug zolang echte API-implementaties ontbreken.
+
+De runner:
+- maakt een `check_runs`-rij aan;
+- loopt alle clients en actieve connections langs;
+- draait `runAllChecks`;
+- dedupet open/acknowledged findings op `client_id + check_key + detail_hash`;
+- respecteert `suppressions`;
+- rondt de run af als `success`, `partial_failure` of `failed`.
+
 ## Invarianten
 
 - Geen schrijfacties richting GA4, GTM of Cookiebot.
