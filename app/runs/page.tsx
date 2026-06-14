@@ -1,11 +1,13 @@
-import { mockRuns } from "../../lib/mock/data.ts";
+import { getRuns } from "../../lib/data/monitoring.ts";
 
-export default function RunsPage() {
+export default async function RunsPage() {
+  const { runs, mode } = await getRuns();
+
   return (
     <div className="space-y-6">
       <section>
         <h1 className="text-2xl font-semibold text-ink">Run-historie</h1>
-        <p className="mt-1 text-sm text-slate-700">Controleer of de dagelijkse monitoring zelf draait.</p>
+        <p className="mt-1 text-sm text-slate-700">Controleer of de dagelijkse monitoring zelf draait.{mode === "mock" ? " Fixture mode." : ""}</p>
       </section>
 
       <section className="overflow-hidden rounded border border-line bg-white">
@@ -20,7 +22,7 @@ export default function RunsPage() {
             </tr>
           </thead>
           <tbody className="divide-y divide-line">
-            {mockRuns.map((run) => (
+            {runs.map((run) => (
               <tr key={run.id}>
                 <td className="px-4 py-4 font-medium text-ink">{run.id}</td>
                 <td className="px-4 py-4">{new Date(run.startedAt).toLocaleString("nl-NL")}</td>

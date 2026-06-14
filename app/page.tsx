@@ -1,14 +1,17 @@
 import Link from "next/link";
-import { getClientHealth, mockClients, mockRuns } from "../lib/mock/data.ts";
+import { getOverview } from "../lib/data/monitoring.ts";
 
-export default function OverviewPage() {
-  const latestRun = mockRuns[0];
+export default async function OverviewPage() {
+  const { clients, latestRun, mode } = await getOverview();
 
   return (
     <div className="space-y-6">
       <section>
         <h1 className="text-2xl font-semibold text-ink">Client health</h1>
-        <p className="mt-1 text-sm text-slate-700">Laatste run: {new Date(latestRun.finishedAt ?? latestRun.startedAt).toLocaleString("nl-NL")}</p>
+        <p className="mt-1 text-sm text-slate-700">
+          Laatste run: {latestRun ? new Date(latestRun.finishedAt ?? latestRun.startedAt).toLocaleString("nl-NL") : "-"}
+          {mode === "mock" ? " · fixture mode" : ""}
+        </p>
       </section>
 
       <section className="overflow-hidden rounded border border-line bg-white">
@@ -23,8 +26,7 @@ export default function OverviewPage() {
             </tr>
           </thead>
           <tbody className="divide-y divide-line">
-            {mockClients.map((client) => {
-              const health = getClientHealth(client.id);
+            {clients.map(({ client, health, counts }) => {
               return (
                 <tr key={client.id}>
                   <td className="px-4 py-4">
@@ -33,11 +35,11 @@ export default function OverviewPage() {
                     </Link>
                   </td>
                   <td className="px-4 py-4">
-                    <span className={healthClass(health.health)}>{health.health}</span>
+                    <span className={healthClass(health)}>{health}</span>
                   </td>
-                  <td className="px-4 py-4">{health.counts.critical}</td>
-                  <td className="px-4 py-4">{health.counts.warning}</td>
-                  <td className="px-4 py-4">{health.counts.info}</td>
+                  <td className="px-4 py-4">{counts.critical}</td>
+                  <td className="px-4 py-4">{counts.warning}</td>
+                  <td className="px-4 py-4">{counts.info}</td>
                 </tr>
               );
             })}

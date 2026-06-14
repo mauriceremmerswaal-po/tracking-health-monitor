@@ -1,6 +1,6 @@
 # Tracking & Tag Health Monitor
 
-Interne multi-client monitor voor GA4, GTM en Cookiebot setups. PR 1 bevat de scaffold, het datamodel, genormaliseerde types, adapter-interfaces, fixtures, tests en een mock-dashboard. Externe API-calls zijn nog niet live en blijven achter read-only adapters.
+Interne multi-client monitor voor GA4, GTM en Cookiebot setups. De huidige basis bevat het datamodel, genormaliseerde types, adapter-interfaces, fixtures, tests, offline checks en een dashboard dat zonder credentials op fixtures terugvalt. Externe API-calls zijn nog niet live en blijven achter read-only adapters.
 
 ## Commands
 
@@ -13,6 +13,8 @@ npm run build
 
 `npm run check` draait de sandbox-veilige testset zonder netwerk of credentials.
 
+Zonder Supabase-env vars draait de UI in fixture mode. Met `NEXT_PUBLIC_SUPABASE_URL` en `SUPABASE_SERVICE_ROLE_KEY` leest het overzicht, klantdetail en run-historie uit Supabase en schrijft de finding-statusroute mutaties terug.
+
 ## Configuratie
 
 Kopieer `.env.example` naar `.env.local` en vul server-only secrets in. Zet klantconfiguratie op basis van `config/clients.example.json`.
@@ -21,6 +23,10 @@ Maurice vult later in:
 - Google service-account-JSON en scopes voor GA4 Admin, GA4 Data en GTM API v2.
 - Per klant: GA4 property-ID, verwachte measurement ID, GTM account/container, Cookiebot domain group en `consentModeExpected`.
 - Welke klant als eerste actief is.
+
+## Statusmutaties
+
+`PATCH /api/findings/:findingId` ondersteunt `acknowledged`, `resolved` en `false_positive`. Bij `false_positive` wordt ook een detail-specifieke suppression aangemaakt op `client_id + check_key + detail_hash`.
 
 ## Invarianten
 
