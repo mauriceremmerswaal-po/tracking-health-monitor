@@ -1,0 +1,6 @@
+{
+  "domainGroupId": "domain-group-placeholder",
+  "domains": ["example.nl", "www.example.nl"],
+  "cmpDetected": true,
+  "confidence": "high"
+}

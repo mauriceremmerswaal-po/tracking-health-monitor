@@ -1,0 +1,13 @@
+{
+  "id": "client-demo",
+  "name": "Demo Client",
+  "active": true,
+  "expected": {
+    "primaryDomain": "www.example.nl",
+    "allowedHostnames": ["www.example.nl", "example.nl"],
+    "measurementIds": ["G-EXAMPLE123"],
+    "consentModeExpected": true,
+    "ga4StreamCount": 1
+  },
+  "connections": []
+}

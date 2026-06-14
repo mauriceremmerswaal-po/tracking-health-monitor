@@ -1,0 +1,21 @@
+{
+  "propertyId": "123456789",
+  "dateRange": {
+    "startDate": "2026-06-01",
+    "endDate": "2026-06-08"
+  },
+  "hostnames": [
+    { "hostname": "www.example.nl", "eventCount": 1800 },
+    { "hostname": "example.nl", "eventCount": 120 }
+  ],
+  "dailyMetrics": [
+    { "date": "2026-06-01", "pageViews": 1000, "events": 2600, "directSessions": 80, "unassignedSessions": 20, "selfReferralSessions": 5 },
+    { "date": "2026-06-02", "pageViews": 990, "events": 2500, "directSessions": 82, "unassignedSessions": 18, "selfReferralSessions": 5 },
+    { "date": "2026-06-03", "pageViews": 1040, "events": 2650, "directSessions": 78, "unassignedSessions": 22, "selfReferralSessions": 6 },
+    { "date": "2026-06-04", "pageViews": 1010, "events": 2580, "directSessions": 81, "unassignedSessions": 19, "selfReferralSessions": 4 },
+    { "date": "2026-06-05", "pageViews": 980, "events": 2520, "directSessions": 80, "unassignedSessions": 20, "selfReferralSessions": 5 },
+    { "date": "2026-06-06", "pageViews": 1025, "events": 2630, "directSessions": 79, "unassignedSessions": 21, "selfReferralSessions": 5 },
+    { "date": "2026-06-07", "pageViews": 1005, "events": 2590, "directSessions": 83, "unassignedSessions": 20, "selfReferralSessions": 5 },
+    { "date": "2026-06-08", "pageViews": 1015, "events": 2610, "directSessions": 84, "unassignedSessions": 19, "selfReferralSessions": 4 }
+  ]
+}

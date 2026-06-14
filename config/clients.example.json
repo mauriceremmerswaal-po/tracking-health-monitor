@@ -1,0 +1,47 @@
+{
+  "clients": [
+    {
+      "id": "client-demo",
+      "name": "Demo Client",
+      "notes": "Replace with the first active client.",
+      "active": true,
+      "expected": {
+        "primaryDomain": "www.example.nl",
+        "allowedHostnames": ["www.example.nl", "example.nl"],
+        "measurementIds": ["G-EXAMPLE123"],
+        "consentModeExpected": true,
+        "ga4StreamCount": 1
+      },
+      "connections": [
+        {
+          "type": "ga4",
+          "identifier": "properties/123456789",
+          "expectedConfig": {
+            "propertyId": "123456789",
+            "measurementId": "G-EXAMPLE123"
+          },
+          "active": true
+        },
+        {
+          "type": "gtm",
+          "identifier": "GTM-ABCDE1",
+          "expectedConfig": {
+            "accountId": "100000",
+            "containerId": "200000",
+            "measurementId": "G-EXAMPLE123"
+          },
+          "active": true
+        },
+        {
+          "type": "cookiebot",
+          "identifier": "domain-group-placeholder",
+          "expectedConfig": {
+            "domainGroupId": "domain-group-placeholder",
+            "domains": ["example.nl", "www.example.nl"]
+          },
+          "active": true
+        }
+      ]
+    }
+  ]
+}
